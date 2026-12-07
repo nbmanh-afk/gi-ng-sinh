@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh An Lành - Gửi Phan Thị Kim Yến</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at 50% 100%, #0b112b 0%, #040716 52%, #010206 100%);
+            color: #fff;
+        }
+
+        .aurora-bg {
+            position: fixed;
+            inset: -12%;
+            width: 124%;
+            height: 124%;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse 90% 24% at 50% 42%, rgba(139, 92, 246, 0.18) 0%, rgba(56, 189, 248, 0.12) 38%, rgba(236, 72, 153, 0.07) 65%, transparent 86%),
+                radial-gradient(ellipse at 20% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 52%),
+                radial-gradient(ellipse at 82% 18%, rgba(99, 102, 241, 0.14) 0%, transparent 50%);
+            transform: rotate(-16deg) translateZ(0);
+        }
+
+        #mainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+            transform: translateZ(0);
+        }
+
+        .top-controls {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 50;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            color: #ffe885;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 215, 0, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ==========================================
+           GIAI ĐOẠN 0: CỔNG MẬT KHẨU BÍ MẬT
+           ========================================== */
+        .secret-gate-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, rgba(9, 13, 36, 0.25) 0%, rgba(1, 2, 6, 0.6) 100%);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+            will-change: opacity, transform;
+        }
+
+        .secret-gate-stage.unlocked {
+            opacity: 0;
+            transform: scale(1.1);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gate-card {
+            width: min(92vw, 420px);
+            background: linear-gradient(145deg, rgba(16, 26, 48, 0.86) 0%, rgba(8, 14, 30, 0.92) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.6);
+            border-radius: 24px;
+            padding: 30px 26px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 34px rgba(255, 215, 0, 0.22);
+            position: relative;
+        }
+
+        .gate-card.shake {
+            animation: gateShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            border-color: #ff6b8b;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 107, 139, 0.5);
+        }
+
+        @keyframes gateShake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .gate-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff099 0%, #e6b800 50%, #805500 100%);
+            border: 2px solid #fff5cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.55);
+            animation: pulseSeal 2s infinite alternate;
+        }
+
+        .gate-subtitle {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ffe885;
+            opacity: 0.88;
+            margin-bottom: 6px;
+        }
+
+        .gate-question {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.85rem, 5vw, 2.35rem);
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(255, 215, 0, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 215, 0, 0.45);
+            background: rgba(6, 11, 25, 0.78);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.98rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            user-select: text;
+        }
+
+        .gate-input::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .gate-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+            background: rgba(10, 18, 38, 0.92);
+        }
+
+        .gate-submit-btn {
+            margin-top: 14px;
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 14px;
+            border: 1px solid #fff3b0;
+            background: linear-gradient(135deg, #b3001b 0%, #800013 100%);
+            color: #ffe885;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(179, 0, 27, 0.5), 0 0 15px rgba(255, 215, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-submit-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #cc001f 0%, #990017 100%);
+        }
+
+        .gate-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .gate-feedback {
+            min-height: 22px;
+            margin-top: 12px;
+            font-size: 0.83rem;
+            color: #ff9eb5;
+            font-weight: 400;
+        }
+
+        /* ==========================================
+           GIAI ĐOẠN 1: THIỆP MỜI ĐÓNG (ENVELOPE)
+           ========================================== */
+        .envelope-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.92);
+            will-change: opacity, transform;
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+        }
+
+        .envelope-stage.ready {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .envelope-stage.opened {
+            opacity: 0;
+            transform: scale(1.2);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(90vw, 440px);
+            height: min(62vw, 300px);
+            cursor: pointer;
+            perspective: 1200px;
+            animation: floatEnvelope 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.7deg); }
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8b0000 0%, #b3001b 45%, #66000e 100%);
+            border-radius: 16px;
+            border: 2px solid #f5d061;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 38px rgba(245, 208, 97, 0.38), inset 0 0 30px rgba(40, 0, 5, 0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .envelope-wrapper:hover .envelope-body {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85), 0 0 55px rgba(255, 223, 107, 0.68), inset 0 0 25px rgba(40, 0, 5, 0.7);
+            transform: scale(1.02);
+        }
+
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #a30018 0%, #7a0010 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 2px solid #f5d061;
+            z-index: 2;
+            transform-origin: top center;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope-wrapper.opening .envelope-flap-top {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-inner-border {
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(245, 208, 97, 0.55);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .envelope-shimmer {
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 240, 170, 0.28) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(25deg);
+            animation: shimmerSweep 4s infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        @keyframes shimmerSweep {
+            0% { left: -60%; }
+            45%, 100% { left: 140%; }
+        }
+
+        .wax-seal {
+            position: relative;
+            z-index: 4;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff099 0%, #e6b800 45%, #997300 90%, #664d00 100%);
+            border: 2px solid #fff5cc;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 215, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+            animation: pulseSeal 2s infinite alternate;
+        }
+
+        @keyframes pulseSeal {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.07); }
+        }
+
+        .wax-seal-inner {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1px solid rgba(102, 77, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #66000e;
+        }
+
+        .envelope-label {
+            position: relative;
+            z-index: 4;
+            margin-top: 16px;
+            text-align: center;
+            padding: 0 16px;
+        }
+
+        .envelope-to {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.65rem, 5vw, 2.2rem);
+            color: #ffe885;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        .envelope-hint {
+            margin-top: 6px;
+            font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+            color: #fff3d1;
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            display: inline-block;
+            animation: bounceHint 1.8s infinite;
+        }
+
+        @keyframes bounceHint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* ==========================================
+           GIAI ĐOẠN 2: NỘI DUNG SAU KHI MỞ THIỆP
+           ========================================== */
+        .card-content-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 16px 16px 26px 16px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.97);
+            will-change: opacity, transform;
+            transition: opacity 0.85s ease 0.1s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, visibility 0.85s;
+        }
+
+        .card-content-stage.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .merry-header {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 90%;
+            max-width: 700px;
+            pointer-events: none;
+            z-index: 12;
+        }
+
+        .merry-header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5.5vw, 3.3rem);
+            font-weight: 400;
+            background: linear-gradient(to right, #fff5cc, #ffd700, #ffb700, #fff5cc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 12px rgba(255, 215, 0, 0.45));
+            line-height: 1.15;
+        }
+
+        .greeting-card {
+            pointer-events: auto;
+            width: min(94vw, 560px);
+            background: linear-gradient(145deg, rgba(13, 22, 42, 0.82) 0%, rgba(7, 13, 28, 0.9) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.55);
+            border-radius: 22px;
+            padding: clamp(18px, 3.5vw, 28px) clamp(20px, 4vw, 34px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 215, 0, 0.2), inset 0 0 20px rgba(255, 215, 0, 0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: #ffd700;
+            border-style: solid;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        .card-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+        .card-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+        .card-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+        .card-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.45rem, 4vw, 2rem);
+            color: #ffe885;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .card-message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.84rem, 2.3vw, 0.98rem);
+            line-height: 1.65;
+            color: #f3f6fc;
+            font-weight: 300;
+        }
+
+        .card-message strong {
+            color: #ffdf73;
+            font-weight: 600;
+        }
+
+        .card-signature {
+            margin-top: 14px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+            color: #ff8fa3;
+            text-shadow: 0 0 12px rgba(255, 107, 139, 0.6);
+        }
+
+        .interaction-tip {
+            margin-top: 8px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.58);
+            letter-spacing: 0.4px;
+        }
+
+        @media (min-width: 900px) {
+            .card-content-stage {
+                justify-content: flex-end;
+                padding-bottom: 32px;
+            }
+            .greeting-card {
+                width: min(44vw, 520px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-controls {
+                top: 10px;
+                right: 10px;
+                gap: 6px;
+            }
+            .control-btn {
+                padding: 7px 12px;
+                font-size: 0.75rem;
+            }
+            .merry-header {
+                top: 44px;
+            }
+            .merry-header h1 {
+                font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+            }
+            .card-content-stage {
+                padding: 10px 12px 14px 12px;
+            }
+            .greeting-card {
+                padding: 14px 16px;
+            }
+            .card-title {
+                margin-bottom: 6px;
+            }
+            .card-message {
+                line-height: 1.48;
+            }
+            .card-signature {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="aurora-bg"></div>
+    <canvas id="mainCanvas"></canvas>
+
+    <div class="top-controls">
+        <button id="toggleMusicBtn" class="control-btn" aria-label="Bật hoặc tắt nhạc">
+            <span id="musicIcon">🔇</span>
+            <span id="musicText">Bật nhạc</span>
+        </button>
+        <button id="resetCardBtn" class="control-btn" style="display: none;" aria-label="Đóng thiệp">
+            <span>✉️</span>
+            <span>Đóng thiệp</span>
+        </button>
+    </div>
+
+    <!-- GIAI ĐOẠN 0: CỔNG MẬT KHẨU CÂU HỎI BÍ MẬT -->
+    <div id="lockGate" class="secret-gate-stage">
+        <div id="gateCard" class="gate-card">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+
+            <div class="gate-icon">🔐</div>
+            <div class="gate-subtitle">Món quà Giáng sinh bí mật</div>
+            <h2 class="gate-question">Em yêu ai nhất?</h2>
+
+            <div style="width: 100%;">
+                <input 
+                    type="text" 
+                    id="secretInput" 
+                    class="gate-input" 
+                    placeholder="Nhập câu trả lời của em..." 
+                    autocomplete="off"
+                    onkeydown="if(event.key === 'Enter' && !event.isComposing) { event.preventDefault(); window.checkSecretAnswer(); }"
+                    aria-label="Nhập câu trả lời cho câu hỏi Em yêu ai nhất"
+                />
+                <button 
+                    type="button" 
+                    id="unlockBtn" 
+                    class="gate-submit-btn" 
+                    onclick="window.checkSecretAnswer()">
+                    ✨ Mở khóa trái tim ✨
+                </button>
+            </div>
+            <div id="gateFeedback" class="gate-feedback" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- GIAI ĐOẠN 1: THIỆP MỜI ĐÓNG -->
+    <div id="envelopeStage" class="envelope-stage">
+        <div id="envelopeWrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Mở thiệp Giáng sinh gửi Phan Thị Kim Yến">
+            <div class="envelope-body">
+                <div class="envelope-flap-top"></div>
+                <div class="envelope-inner-border"></div>
+                <div class="envelope-shimmer"></div>
+                
+                <div class="wax-seal">
+                    <div class="wax-seal-inner">❄️</div>
+                </div>
+
+                <div class="envelope-label">
+                    <div class="envelope-to">Gửi Phan Thị Kim Yến</div>
+                    <div class="envelope-hint">Nhấp để mở thiệp Giáng sinh 🎄</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GIAI ĐOẠN 2: NỘI DUNG BÊN TRONG SAU KHI MỞ THIỆP -->
+    <div id="cardContentStage" class="card-content-stage">
+        <div class="merry-header">
+            <h1>Merry Christmas</h1>
+        </div>
+
+        <div class="greeting-card">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+
+            <div class="card-title">Giáng sinh an lành nhé, Phan Thị Kim Yến của anh!</div>
+            <p class="card-message">
+                Giữa mùa đông lạnh giá, điều ấm áp nhất với anh chính là có em bên cạnh. 
+                Cảm ơn em đã đến và làm cho thế giới của anh trở nên rực rỡ hơn bao giờ hết. 
+                Chúc em một mùa Giáng sinh ngập tràn niềm vui, hạnh phúc và luôn mỉm cười thật tươi. 
+                <strong>Anh Mạnh yêu em nhiều! ❤️</strong>
+            </p>
+            <div class="card-signature">Mãi yêu em — Anh Mạnh</div>
+            <div class="interaction-tip">✨ Chạm vào màn hình để thả pháo hoa trái tim &amp; bụi sao ✨</div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 0. HÀM KIỂM TRA MẬT KHẨU ĐỘC LẬP & AN TOÀN
+         * ============================================================================
+         */
+        let isGateUnlocked = false;
+
+        function stripVietnameseAccents(str) {
+            if (!str) return '';
+            const map = {
+                'à':'a','á':'a','ạ':'a','ả':'a','ã':'a','â':'a','ầ':'a','ấ':'a','ậ':'a','ẩ':'a','ẫ':'a','ă':'a','ằ':'a','ắ':'a','ặ':'a','ẳ':'a','ẵ':'a',
+                'À':'a','Á':'a','Ạ':'a','Ả':'a','Ã':'a','Â':'a','Ầ':'a','Ấ':'a','Ậ':'a','Ẩ':'a','Ẫ':'a','Ă':'a','Ằ':'a','Ắ':'a','Ặ':'a','Ẳ':'a','Ẵ':'a',
+                'è':'e','é':'e','ẹ':'e','ẻ':'e','ẽ':'e','ê':'e','ề':'e','ế':'e','ệ':'e','ể':'e','ễ':'e',
+                'È':'e','É':'e','Ẹ':'e','Ẻ':'e','Ẽ':'e','Ê':'e','Ề':'e','Ế':'e','Ệ':'e','Ể':'e','Ễ':'e',
+                'ì':'i','í':'i','ị':'i','ỉ':'i','ĩ':'i',
+                'Ì':'i','Í':'i','Ị':'i','Ỉ':'i','Ĩ':'i',
+                'ò':'o','ó':'o','ọ':'o','ỏ':'o','õ':'o','ô':'o','ồ':'o','ố':'o','ộ':'o','ổ':'o','ỗ':'o','ơ':'o','ờ':'o','ớ':'o','ợ':'o','ở':'o','ỡ':'o',
+                'Ò':'o','Ó':'o','Ọ':'o','Ỏ':'o','Õ':'o','Ô':'o','Ồ':'o','Ố':'o','Ộ':'o','Ổ':'o','Ỗ':'o','Ơ':'o','Ờ':'o','Ớ':'o','Ợ':'o','Ở':'o','Ỡ':'o',
+                'ù':'u','ú':'u','ụ':'u','ủ':'u','ũ':'u','ư':'u','ừ':'u','ứ':'u','ự':'u','ử':'u','ữ':'u',
+                'Ù':'u','Ú':'u','Ụ':'u','Ủ':'u','Ũ':'u','Ư':'u','Ừ':'u','Ứ':'u','Ự':'u','Ử':'u','Ữ':'u',
+                'ỳ':'y','ý':'y','ỵ':'y','ỷ':'y','ỹ':'y',
+                'Ỳ':'y','Ý':'y','Ỵ':'y','Ỷ':'y','Ỹ':'y',
+                'đ':'d','Đ':'d'
+            };
+            let result = '';
+            for (let i = 0; i < str.length; i++) {
+                const ch = str[i];
+                result += map[ch] !== undefined ? map[ch] : ch;
+            }
+            return result.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+
+        window.checkSecretAnswer = function() {
+            try {
+                const inputEl = document.getElementById('secretInput');
+                const lockGate = document.getElementById('lockGate');
+                const gateCard = document.getElementById('gateCard');
+                const feedbackEl = document.getElementById('gateFeedback');
+                const envStage = document.getElementById('envelopeStage');
+
+                if (!inputEl) return;
+                const rawVal = inputEl.value || '';
+                const cleanVal = stripVietnameseAccents(rawVal);
+
+                if (!cleanVal) {
+                    if (feedbackEl) {
+                        feedbackEl.style.color = '#ff9eb5';
+                        feedbackEl.textContent = 'Em chưa nhập câu trả lời kìa 🥺';
+                    }
+                    if (gateCard) {
+                        gateCard.classList.remove('shake');
+                        void gateCard.offsetWidth;
+                        gateCard.classList.add('shake');
+                    }
+                    inputEl.focus();
+                    return;
+                }
+
+                if (cleanVal.includes('manh')) {
+                    isGateUnlocked = true;
+
+                    if (lockGate) {
+                        lockGate.classList.add('unlocked');
+                    }
+
+                    if (envStage) {
+                        envStage.classList.remove('opened');
+                        envStage.classList.add('ready');
+                    }
+
+                    try {
+                        if (typeof createBurst === 'function') {
+                            createBurst(window.innerWidth / 2, window.innerHeight / 2, 40);
+                        }
+                    } catch (e) {}
+
+                    try {
+                        if (typeof musicBox !== 'undefined' && musicBox && typeof musicBox.start === 'function') {
+                            musicBox.start();
+                        }
+                    } catch (e) {}
+                } else {
+                    if (feedbackEl) {
+                        feedbackEl.style.color = '#ff9eb5';
+                        feedbackEl.textContent = 'Chưa đúng rồi! Gợi ý: Tên người gửi tấm thiệp này đó ❤️';
+                    }
+                    if (gateCard) {
+                        gateCard.classList.remove('shake');
+                        void gateCard.offsetWidth;
+                        gateCard.classList.add('shake');
+                    }
+                    inputEl.focus();
+                }
+            } catch (err) {
+                console.error('Lỗi kiểm tra mật khẩu:', err);
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 1. HỆ THỐNG ÂM THANH HỘP NHẠC GIÁNG SINH (WEB AUDIO API)
+         * ============================================================================
+         */
+        class ChristmasMusicBox {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.timerId = null;
+                this.noteIndex = 0;
+
+                const N = {
+                    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+                    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+                };
+
+                this.melody = [
+                    { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
+                    { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
+                    { f: N.E5, d: 0.28 }, { f: N.G5, d: 0.28 }, { f: N.C5, d: 0.42 }, { f: N.D5, d: 0.14 },
+                    { f: N.E5, d: 1.00 },
+
+                    { f: N.F5, d: 0.28 }, { f: N.F5, d: 0.28 }, { f: N.F5, d: 0.42 }, { f: N.F5, d: 0.14 },
+                    { f: N.F5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.14 }, { f: N.E5, d: 0.14 },
+                    { f: N.E5, d: 0.28 }, { f: N.D5, d: 0.28 }, { f: N.D5, d: 0.28 }, { f: N.E5, d: 0.28 },
+                    { f: N.D5, d: 0.56 }, { f: N.G5, d: 0.56 },
+
+                    { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
+                    { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.56 },
+                    { f: N.E5, d: 0.28 }, { f: N.G5, d: 0.28 }, { f: N.C5, d: 0.42 }, { f: N.D5, d: 0.14 },
+                    { f: N.E5, d: 1.00 },
+
+                    { f: N.F5, d: 0.28 }, { f: N.F5, d: 0.28 }, { f: N.F5, d: 0.42 }, { f: N.F5, d: 0.14 },
+                    { f: N.F5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.28 }, { f: N.E5, d: 0.14 }, { f: N.E5, d: 0.14 },
+                    { f: N.G5, d: 0.28 }, { f: N.G5, d: 0.28 }, { f: N.F5, d: 0.28 }, { f: N.D5, d: 0.28 },
+                    { f: N.C5, d: 1.15 }
+                ];
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            }
+
+            playBellNote(freq, duration) {
+                if (!this.ctx || !this.isPlaying || this.ctx.state !== 'running') return;
+                const now = this.ctx.currentTime;
+
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                const osc2Gain = this.ctx.createGain();
+                osc2Gain.gain.setValueAtTime(0.12, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 2.4);
+
+                osc1.connect(gain);
+                osc2.connect(osc2Gain);
+                osc2Gain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration * 2.5);
+                osc2.stop(now + duration * 2.5);
+            }
+
+            scheduleNext() {
+                if (!this.isPlaying) return;
+                const note = this.melody[this.noteIndex];
+                this.playBellNote(note.f, note.d);
+
+                this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+                this.timerId = setTimeout(() => this.scheduleNext(), note.d * 1000);
+            }
+
+            start() {
+                this.initContext();
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    const unlockAudio = () => {
+                        if (this.ctx && this.ctx.state === 'suspended') {
+                            this.ctx.resume().then(() => this.updateUI()).catch(() => {});
+                        }
+                    };
+                    window.addEventListener('pointerdown', unlockAudio, { once: true });
+                    window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+                }
+
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.scheduleNext();
+                this.updateUI();
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.timerId) {
+                    clearTimeout(this.timerId);
+                    this.timerId = null;
+                }
+                this.updateUI();
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+            }
+
+            updateUI() {
+                const icon = document.getElementById('musicIcon');
+                const text = document.getElementById('musicText');
+                if (this.isPlaying) {
+                    icon.textContent = '🎵';
+                    text.textContent = 'Tắt nhạc';
+                } else {
+                    icon.textContent = '🔇';
+                    text.textContent = 'Bật nhạc';
+                }
+            }
+        }
+
+        const musicBox = new ChristmasMusicBox();
+
+        /**
+         * ============================================================================
+         * 2. HỆ THỐNG ĐỒ HỌA 3D CANVAS SIÊU MƯỢT (CHỮ PHÁT SÁNG NEON + ICON YÊU THƯƠNG)
+         * ============================================================================
+         */
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+
+        function createGlowSprite(innerColor, midColor, size = 64) {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const gctx = c.getContext('2d');
+            const half = size / 2;
+            const grad = gctx.createRadialGradient(half, half, 0, half, half, half);
+            grad.addColorStop(0, innerColor);
+            grad.addColorStop(0.42, midColor);
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            gctx.fillStyle = grad;
+            gctx.fillRect(0, 0, size, size);
+            return c;
+        }
+
+        const snowBokehSprite = createGlowSprite('rgba(255, 255, 255, 1)', 'rgba(205, 236, 255, 0.45)', 48);
+        const goldGlowSprite = createGlowSprite('rgba(255, 248, 200, 1)', 'rgba(255, 210, 60, 0.36)', 64);
+
+        // --- GLYPH ATLAS PHÁT SÁNG RỰC RỠ (NƯỚNG SẴN QUẦNG SÁNG NEON 1 LẦN DUY NHẤT) ---
+        const TREE_PALETTE = [
+            '#ffea85', // Vàng kim rực rỡ
+            '#6ee7b7', // Xanh ngọc lục bảo sáng
+            '#ffffff', // Trắng tuyết tinh khôi
+            '#ff85a8', // Hồng đỏ ấm áp
+            '#7dd3fc'  // Xanh băng phát sáng
+        ];
+        const ATLAS_FONT_SIZE = 28;
+        const ATLAS_CELL = 58; // Ô rộng để chứa trọn quầng sáng neon xung quanh chữ
+        const glyphAtlas = {
+            canvas: document.createElement('canvas'),
+            map: new Map()
+        };
+
+        function buildGlyphAtlas(phrases) {
+            const uniqueChars = [];
+            const seen = new Set();
+            for (const p of phrases) {
+                for (const ch of Array.from(p)) {
+                    if (ch !== ' ' && !seen.has(ch)) {
+                        seen.add(ch);
+                        uniqueChars.push(ch);
+                    }
+                }
+            }
+
+            glyphAtlas.canvas.width = uniqueChars.length * ATLAS_CELL;
+            glyphAtlas.canvas.height = TREE_PALETTE.length * ATLAS_CELL;
+            const actx = glyphAtlas.canvas.getContext('2d');
+            actx.font = `600 ${ATLAS_FONT_SIZE}px 'Montserrat', sans-serif`;
+            actx.textAlign = 'center';
+            actx.textBaseline = 'middle';
+
+            for (let row = 0; row < TREE_PALETTE.length; row++) {
+                const color = TREE_PALETTE[row];
+                for (let col = 0; col < uniqueChars.length; col++) {
+                    const ch = uniqueChars[col];
+                    const cx = col * ATLAS_CELL + ATLAS_CELL * 0.5;
+                    const cy = row * ATLAS_CELL + ATLAS_CELL * 0.5;
+
+                    // Lớp 1: Quầng hào quang phát sáng rực rỡ
+                    actx.shadowColor = color;
+                    actx.shadowBlur = 15;
+                    actx.fillStyle = color;
+                    actx.fillText(ch, cx, cy);
+
+                    // Lớp 2: Lõi chữ trắng sáng sắc nét giúp nổi bật trên nền tối
+                    actx.shadowBlur = 5;
+                    actx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                    actx.fillText(ch, cx, cy);
+
+                    if (row === 0) glyphAtlas.map.set(ch, col);
+                }
+            }
+        }
+        buildGlyphAtlas(['Phan Thị Kim Yến', 'Anh Mạnh yêu em nhiều']);
+
+        // --- LOVE ICON ATLAS: ICON YÊU THƯƠNG PHÁT SÁNG ĐAN XEN TRÊN CÂY THÔNG ---
+        const LOVE_ICONS = ['❤️', '💖', '💕', '✨', '🥰'];
+        const ICON_CELL = 52;
+        const loveIconAtlas = document.createElement('canvas');
+
+        function buildLoveIconAtlas() {
+            loveIconAtlas.width = LOVE_ICONS.length * ICON_CELL;
+            loveIconAtlas.height = ICON_CELL;
+            const ictx = loveIconAtlas.getContext('2d');
+            ictx.font = `24px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ictx.textAlign = 'center';
+            ictx.textBaseline = 'middle';
+            ictx.shadowColor = 'rgba(255, 115, 160, 0.9)';
+            ictx.shadowBlur = 12;
+
+            for (let i = 0; i < LOVE_ICONS.length; i++) {
+                ictx.fillText(LOVE_ICONS[i], i * ICON_CELL + ICON_CELL * 0.5, ICON_CELL * 0.5);
+            }
+        }
+        buildLoveIconAtlas();
+
+        let isCardOpened = false;
+        let treeRevealProgress = 0;
+        let rotationAngle = 0;
+
+        const pointer = { x: width / 2, y: height / 2, active: false };
+        const camera = { offsetX: 0, offsetY: 0 };
+
+        function updateCameraParallax(now) {
+            const targetX = pointer.active ? ((pointer.x - width / 2) / (width / 2)) : Math.sin(now * 0.0003) * 0.25;
+            const targetY = pointer.active ? ((pointer.y - height / 2) / (height / 2)) : Math.cos(now * 0.00025) * 0.2;
+            camera.offsetX += (targetX - camera.offsetX) * 0.045;
+            camera.offsetY += (targetY - camera.offsetY) * 0.045;
+        }
+
+        // --- A0. LỚP DẢI NGÂN HÀ TĨNH + TRƯỜNG SAO 3D BAY SÂU + SAO BĂNG ---
+        const galaxyLayerCanvas = document.createElement('canvas');
+        const deepStars3D = [];
+        const shootingStars = [];
+        const STAR_DEPTH = 1200;
+        const STAR_FOV = 420;
+
+        function initGalaxyBackground() {
+            const isMobile = width < 600;
+            const gw = Math.ceil(width * 1.12);
+            const gh = Math.ceil(height * 1.12);
+            galaxyLayerCanvas.width = gw;
+            galaxyLayerCanvas.height = gh;
+            const gctx = galaxyLayerCanvas.getContext('2d');
+
+            const cloudColors = [
+                'rgba(99, 102, 241, 0.09)',
+                'rgba(168, 85, 247, 0.08)',
+                'rgba(56, 189, 248, 0.075)',
+                'rgba(244, 114, 182, 0.055)'
+            ];
+            for (let i = 0; i < 8; i++) {
+                const t = i / 7;
+                const x = gw * (0.06 + t * 0.88) + (Math.random() - 0.5) * 80;
+                const y = gh * (0.68 - t * 0.44) + (Math.random() - 0.5) * 60;
+                const r = (isMobile ? 110 : 210) + Math.random() * 110;
+                const grad = gctx.createRadialGradient(x, y, 0, x, y, r);
+                grad.addColorStop(0, cloudColors[i % cloudColors.length]);
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                gctx.fillStyle = grad;
+                gctx.beginPath();
+                gctx.arc(x, y, r, 0, Math.PI * 2);
+                gctx.fill();
+            }
+
+            const dustColors = ['#ffffff', '#bfdbfe', '#fef3c7', '#e0e7ff', '#fbcfe8'];
+            const dustCount = isMobile ? 220 : 420;
+            for (let i = 0; i < dustCount; i++) {
+                const t = Math.random();
+                const bandY = (0.68 - t * 0.48) * gh;
+                const spread = (Math.random() - 0.5) * (Math.random() - 0.5) * gh * 0.5;
+                const x = t * gw;
+                const y = bandY + spread;
+                const size = 0.6 + Math.random() * 1.4;
+                gctx.globalAlpha = 0.25 + Math.random() * 0.65;
+                gctx.fillStyle = dustColors[i % dustColors.length];
+                gctx.beginPath();
+                gctx.arc(x, y, size, 0, Math.PI * 2);
+                gctx.fill();
+            }
+            gctx.globalAlpha = 1;
+
+            deepStars3D.length = 0;
+            const starTotal = isMobile ? 110 : 180;
+            const starRgb = ['255,255,255', '191,219,254', '254,243,199', '224,231,255', '251,207,232'];
+
+            for (let i = 0; i < starTotal; i++) {
+                deepStars3D.push({
+                    x: (Math.random() - 0.5) * width * 2.2,
+                    y: (Math.random() - 0.5) * height * 2.2,
+                    z: Math.random() * STAR_DEPTH + 40,
+                    speedZ: 0.3 + Math.random() * 0.65,
+                    baseSize: 0.8 + Math.random() * 1.7,
+                    twinkleSpeed: 0.02 + Math.random() * 0.04,
+                    phase: Math.random() * Math.PI * 2,
+                    rgb: starRgb[i % starRgb.length],
+                    hasCrossFlare: Math.random() > 0.86
+                });
+            }
+        }
+
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * width * 0.85,
+                y: Math.random() * height * 0.32,
+                len: 85 + Math.random() * 110,
+                speed: 10 + Math.random() * 8,
+                angle: Math.PI / 5 + (Math.random() - 0.5) * 0.14,
+                alpha: 1,
+                decay: 0.016 + Math.random() * 0.012
+            });
+        }
+
+        function drawGalaxySky() {
+            const cx = width * 0.5;
+            const cy = height * 0.5;
+
+            ctx.drawImage(
+                galaxyLayerCanvas,
+                -width * 0.06 - camera.offsetX * 16,
+                -height * 0.06 - camera.offsetY * 12
+            );
+
+            for (let i = 0; i < deepStars3D.length; i++) {
+                const s = deepStars3D[i];
+                s.z -= s.speedZ;
+                s.phase += s.twinkleSpeed;
+
+                if (s.z <= 20) {
+                    s.z = STAR_DEPTH;
+                    s.x = (Math.random() - 0.5) * width * 2.2;
+                    s.y = (Math.random() - 0.5) * height * 2.2;
+                }
+
+                const scale = STAR_FOV / (STAR_FOV + s.z);
+                const sx = cx + s.x * scale - camera.offsetX * 48 * scale;
+                const sy = cy + s.y * scale - camera.offsetY * 38 * scale;
+
+                if (sx < -15 || sx > width + 15 || sy < -15 || sy > height + 15) continue;
+
+                const depthFade = Math.min(1, (STAR_DEPTH - s.z) / (STAR_DEPTH * 0.45));
+                const twinkle = 0.48 + 0.52 * Math.sin(s.phase);
+                const alpha = Math.min(1, depthFade * twinkle * (0.45 + scale * 0.85));
+                const size = s.baseSize * (0.5 + scale * 1.5);
+
+                ctx.fillStyle = `rgba(${s.rgb},${alpha.toFixed(2)})`;
+                if (size < 1.6) {
+                    ctx.fillRect(sx - size * 0.5, sy - size * 0.5, size, size);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if (s.hasCrossFlare && scale > 0.36 && twinkle > 0.72) {
+                    const flare = size * 3.4;
+                    ctx.strokeStyle = `rgba(${s.rgb},${(alpha * 0.75).toFixed(2)})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.beginPath();
+                    ctx.moveTo(sx - flare, sy); ctx.lineTo(sx + flare, sy);
+                    ctx.moveTo(sx, sy - flare); ctx.lineTo(sx, sy + flare);
+                    ctx.stroke();
+                }
+            }
+
+            if (Math.random() < 0.007 && shootingStars.length < 2) {
+                spawnShootingStar();
+            }
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x += Math.cos(st.angle) * st.speed;
+                st.y += Math.sin(st.angle) * st.speed;
+                st.alpha -= st.decay;
+
+                if (st.alpha <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+
+                const tailX = st.x - Math.cos(st.angle) * st.len;
+                const tailY = st.y - Math.sin(st.angle) * st.len;
+                const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+                grad.addColorStop(0.35, `rgba(186, 230, 253, ${st.alpha * 0.55})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(tailX, tailY);
+                ctx.stroke();
+            }
+        }
+
+        // --- A. TUYẾT RƠI 3D NHIỀU TẦNG ---
+        class Snowflake3D {
+            constructor(initial = false) {
+                this.reset(initial);
+            }
+
+            reset(initial = false) {
+                this.z = Math.pow(Math.random(), 1.2);
+                this.x = Math.random() * (width + 80) - 40;
+                this.y = initial ? Math.random() * height : -20;
+                this.radius = 0.75 + this.z * 3.3;
+                this.speedY = 0.45 + this.z * 1.8;
+                this.speedX = (Math.random() - 0.5) * 0.55;
+                this.swayAmp = 0.35 + Math.random() * 1.15;
+                this.swayFreq = 0.008 + Math.random() * 0.022;
+                this.phase = Math.random() * Math.PI * 2;
+                this.twinkleSpeed = 0.04 + Math.random() * 0.08;
+                this.twinklePhase = Math.random() * Math.PI * 2;
+                this.sparkleType = Math.random();
+            }
+
+            update() {
+                this.phase += this.swayFreq;
+                this.twinklePhase += this.twinkleSpeed;
+
+                const wind = camera.offsetX * (0.55 + this.z * 1.2);
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.phase) * this.swayAmp * 0.38 + wind;
+
+                if (this.y > height + 22) this.reset(false);
+                if (this.x > width + 45) this.x = -40;
+                if (this.x < -45) this.x = width + 40;
+            }
+
+            draw() {
+                const rawWave = Math.sin(this.twinklePhase);
+                const glint = rawWave > 0.78 ? Math.pow((rawWave - 0.78) / 0.22, 2) : 0;
+                const twinkle = 0.48 + 0.52 * rawWave;
+                const alpha = Math.min(1, (0.3 + this.z * 0.7) * twinkle + glint * 0.35);
+
+                const drawX = this.x - camera.offsetX * (10 + this.z * 34);
+                const drawY = this.y - camera.offsetY * (6 + this.z * 20);
+
+                if (this.z > 0.55 || glint > 0.35) {
+                    const size = this.radius * (3.6 + glint * 2.2);
+                    ctx.globalAlpha = alpha;
+                    ctx.drawImage(snowBokehSprite, drawX - size * 0.5, drawY - size * 0.5, size, size);
+                    ctx.globalAlpha = 1;
+                } else {
+                    ctx.fillStyle = `rgba(235, 246, 255, ${(alpha * 0.85).toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if ((this.sparkleType > 0.72 && this.radius > 2.0) || glint > 0.45) {
+                    const rayLen = this.radius * (1.85 + glint * 1.7);
+                    ctx.strokeStyle = `rgba(255, 252, 235, ${Math.min(1, alpha * 0.9).toFixed(2)})`;
+                    ctx.lineWidth = this.z > 0.65 ? 1.0 : 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(drawX - rayLen, drawY); ctx.lineTo(drawX + rayLen, drawY);
+                    ctx.moveTo(drawX, drawY - rayLen); ctx.lineTo(drawX, drawY + rayLen);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        const snowCount = window.innerWidth < 600 ? 200 : 340;
+        const snowflakes = Array.from({ length: snowCount }, () => new Snowflake3D(true));
+        initGalaxyBackground();
+
+        // --- B. CÂY THÔNG CHỮ 3D PHÁT SÁNG + ICON YÊU THƯƠNG ---
+        class SpiralTextTree {
+            constructor(phrase, side) {
+                this.phrase = phrase;
+                this.side = side;
+                this.phrasesData = [];
+                this.sparkles = [];
+                this.baseOrbitDust = [];
+                this.renderPool = [];
+                this.activeList = [];
+                this.buildTreeNodes();
+            }
+
+            buildTreeNodes() {
+                this.phrasesData = [];
+                this.sparkles = [];
+                this.baseOrbitDust = [];
+                this.renderPool = [];
+
+                const totalTiers = 20;
+                const turns = 4.2;
+                const chars = Array.from(this.phrase);
+                const charCount = chars.length;
+
+                for (let t = 0; t < totalTiers; t++) {
+                    const progress = t / (totalTiers - 1);
+                    const radiusRatio = Math.pow(1 - progress, 0.92);
+                    const itemsInTier = radiusRatio > 0.62 ? 3 : (radiusRatio > 0.26 ? 2 : 1);
+
+                    for (let i = 0; i < itemsInTier; i++) {
+                        const baseAngle = progress * turns * Math.PI * 2 + (i / itemsInTier) * Math.PI * 2;
+                        const colorIdx = (t + i) % TREE_PALETTE.length;
+                        const sizeScale = 0.72 + radiusRatio * 0.36;
+                        const hasLoveIcon = (i === 0 && t > 0 && t < totalTiers - 1 && t % 2 === 1);
+
+                        this.phrasesData.push({ progress, radiusRatio, baseAngle, colorIdx, sizeScale, hasLoveIcon });
+
+                        for (let c = 0; c < charCount; c++) {
+                            if (chars[c] === ' ') continue;
+                            this.renderPool.push({
+                                type: 0, // char
+                                col: glyphAtlas.map.get(chars[c]) || 0,
+                                row: colorIdx,
+                                progress,
+                                x: 0, y: 0, z: 0, maxR: 1, scale3d: 1,
+                                tangentTilt: 0, foreshortenX: 1, baseFontSize: 12
+                            });
+                        }
+
+                        for (let s = 0; s < 2; s++) {
+                            const sp = {
+                                progress,
+                                radiusRatio: radiusRatio * (0.94 + Math.random() * 0.2),
+                                baseAngle: progress * turns * Math.PI * 2 + s * Math.PI + Math.random() * 0.8,
+                                size: 1.5 + Math.random() * 2.1,
+                                twinkleOffset: Math.random() * Math.PI * 2,
+                                isGold: Math.random() > 0.35
+                            };
+                            this.sparkles.push(sp);
+                            this.renderPool.push({
+                                type: 1, // sparkle
+                                sp,
+                                progress,
+                                x: 0, y: 0, z: 0, maxR: 1, scale3d: 1
+                            });
+                        }
+
+                        // Thêm icon yêu thương đan xen trên vòng xoắn 3D của cây thông
+                        if (hasLoveIcon) {
+                            this.renderPool.push({
+                                type: 3, // love icon
+                                iconIdx: (t + (this.side === 'left' ? 0 : 2)) % LOVE_ICONS.length,
+                                progress,
+                                radiusRatio: Math.max(0.18, radiusRatio * 1.04),
+                                baseAngle: baseAngle + Math.PI * 0.72,
+                                phase: Math.random() * Math.PI * 2,
+                                x: 0, y: 0, z: 0, maxR: 1, scale3d: 1
+                            });
+                        }
+                    }
+                }
+
+                for (let i = 0; i < 28; i++) {
+                    const d = {
+                        angle: (i / 28) * Math.PI * 2 + Math.random() * 0.2,
+                        radiusScale: 0.72 + Math.random() * 0.52,
+                        size: 1.1 + Math.random() * 2.0,
+                        speed: 0.7 + Math.random() * 0.5,
+                        phase: Math.random() * Math.PI * 2,
+                        isGold: Math.random() > 0.4
+                    };
+                    this.baseOrbitDust.push(d);
+                    this.renderPool.push({
+                        type: 2, // dust
+                        d,
+                        progress: 0,
+                        x: 0, y: 0, z: 0, maxR: 1, scale3d: 1
+                    });
+                }
+
+                this.activeList = new Array(this.renderPool.length);
+            }
+
+            draw(angleOffset, reveal, now) {
+                if (reveal <= 0.01) return;
+
+                const isMobile = width < 768;
+                let centerX, baseY, treeHeight, maxRadius;
+
+                if (isMobile) {
+                    const isShortScreen = height < 700;
+                    centerX = this.side === 'left' ? width * 0.27 : width * 0.73;
+                    baseY = height * (isShortScreen ? 0.51 : 0.54);
+                    const maxAvailableHeight = Math.max(140, baseY - (isShortScreen ? 92 : 104));
+                    treeHeight = Math.min(height * 0.34, maxAvailableHeight, 270);
+                    maxRadius = Math.min(width * 0.21, 90);
+                } else {
+                    centerX = this.side === 'left' ? width * 0.21 : width * 0.79;
+                    baseY = height * 0.84;
+                    treeHeight = Math.min(height * 0.68, 540);
+                    maxRadius = Math.min(width * 0.165, 180);
+                }
+
+                centerX -= camera.offsetX * 15;
+                baseY -= camera.offsetY * 9;
+
+                const dir = this.side === 'left' ? 1 : -1;
+                const currentRot = angleOffset * dir;
+                const chars = Array.from(this.phrase);
+                const charCount = chars.length;
+                const perspective = isMobile ? 420 : 680;
+                const tiltY = 0.22;
+
+                ctx.save();
+                ctx.translate(centerX, baseY + 6);
+                ctx.scale(1, 0.32);
+                ctx.globalAlpha = 0.45 * reveal;
+                ctx.drawImage(goldGlowSprite, -maxRadius * 1.4, -maxRadius * 1.4, maxRadius * 2.8, maxRadius * 2.8);
+                ctx.restore();
+
+                ctx.globalAlpha = 0.25 * reveal;
+                ctx.drawImage(
+                    goldGlowSprite,
+                    centerX - maxRadius * 1.35,
+                    baseY - treeHeight * 0.5 - maxRadius * 1.35,
+                    maxRadius * 2.7,
+                    maxRadius * 2.7
+                );
+                ctx.globalAlpha = 1;
+
+                let poolIdx = 0;
+                let activeCount = 0;
+
+                for (let pIdx = 0; pIdx < this.phrasesData.length; pIdx++) {
+                    const item = this.phrasesData[pIdx];
+                    const visible = item.progress <= reveal;
+
+                    const r = Math.max(10, item.radiusRatio * maxRadius);
+                    const baseFontSize = (isMobile ? 9.2 : 13.5) * item.sizeScale;
+                    const charSpacing = baseFontSize * 0.62;
+                    const maxArcAngle = (Math.PI * 1.65) / charCount;
+                    const angularStep = Math.min(maxArcAngle, charSpacing / r);
+                    const pitchStep = (treeHeight * 0.022) / charCount;
+
+                    for (let c = 0; c < charCount; c++) {
+                        if (chars[c] === ' ') continue;
+                        const node = this.renderPool[poolIdx++];
+                        if (!visible) continue;
+
+                        const localOffset = ((charCount - 1) / 2 - c) * angularStep;
+                        const theta = item.baseAngle + currentRot + localOffset;
+                        const cosT = Math.cos(theta);
+                        const sinT = Math.sin(theta);
+
+                        const x3d = cosT * r;
+                        const z3d = sinT * r;
+                        const yRaw = baseY - item.progress * treeHeight - (c - (charCount - 1) / 2) * pitchStep;
+                        const scale3d = perspective / (perspective - z3d);
+
+                        node.x = centerX + x3d * scale3d;
+                        node.y = yRaw + z3d * tiltY * scale3d;
+                        node.z = z3d;
+                        node.maxR = r;
+                        node.scale3d = scale3d;
+                        node.tangentTilt = -cosT * tiltY * 0.85;
+                        node.foreshortenX = Math.max(0.32, Math.abs(sinT) * 0.72 + 0.28);
+                        node.baseFontSize = baseFontSize;
+
+                        this.activeList[activeCount++] = node;
+                    }
+
+                    for (let s = 0; s < 2; s++) {
+                        const node = this.renderPool[poolIdx++];
+                        if (!visible) continue;
+
+                        const sp = node.sp;
+                        const theta = sp.baseAngle + currentRot * 1.15;
+                        const sr = sp.radiusRatio * maxRadius;
+                        const x3d = Math.cos(theta) * sr;
+                        const z3d = Math.sin(theta) * sr;
+                        const scale3d = perspective / (perspective - z3d);
+
+                        node.x = centerX + x3d * scale3d;
+                        node.y = (baseY - sp.progress * treeHeight) + z3d * tiltY * scale3d;
+                        node.z = z3d;
+                        node.maxR = Math.max(10, sr);
+                        node.scale3d = scale3d;
+
+                        this.activeList[activeCount++] = node;
+                    }
+
+                    if (item.hasLoveIcon) {
+                        const node = this.renderPool[poolIdx++];
+                        if (visible) {
+                            const theta = node.baseAngle + currentRot;
+                            const lr = node.radiusRatio * maxRadius;
+                            const x3d = Math.cos(theta) * lr;
+                            const z3d = Math.sin(theta) * lr;
+                            const scale3d = perspective / (perspective - z3d);
+
+                            node.x = centerX + x3d * scale3d;
+                            node.y = (baseY - node.progress * treeHeight) + z3d * tiltY * scale3d;
+                            node.z = z3d;
+                            node.maxR = Math.max(10, lr);
+                            node.scale3d = scale3d;
+
+                            this.activeList[activeCount++] = node;
+                        }
+                    }
+                }
+
+                for (let i = 0; i < this.baseOrbitDust.length; i++) {
+                    const node = this.renderPool[poolIdx++];
+                    const d = node.d;
+                    const theta = d.angle + currentRot * d.speed;
+                    const r = maxRadius * d.radiusScale;
+                    const x3d = Math.cos(theta) * r;
+                    const z3d = Math.sin(theta) * r;
+                    const scale3d = perspective / (perspective - z3d);
+
+                    node.x = centerX + x3d * scale3d;
+                    node.y = (baseY + 8) + z3d * tiltY * scale3d;
+                    node.z = z3d;
+                    node.maxR = maxRadius;
+                    node.scale3d = scale3d;
+
+                    this.activeList[activeCount++] = node;
+                }
+
+                this.activeList.length = activeCount;
+                this.activeList.sort((a, b) => a.z - b.z);
+
+                const halfCell = ATLAS_CELL * 0.5;
+                const atlasImg = glyphAtlas.canvas;
+                const baseIconSize = isMobile ? 20 : 28;
+
+                for (let i = 0; i < activeCount; i++) {
+                    const item = this.activeList[i];
+                    const depthFactor = (item.z + item.maxR) / (2 * item.maxR);
+                    const clampedDepth = depthFactor < 0 ? 0 : (depthFactor > 1 ? 1 : depthFactor);
+
+                    if (item.type === 0) {
+                        // Chữ phát sáng rực rỡ
+                        const alpha = item.z < 0 
+                            ? (0.18 + clampedDepth * 0.36) 
+                            : (0.62 + clampedDepth * 0.38);
+
+                        const s = (item.baseFontSize * item.scale3d) / ATLAS_FONT_SIZE;
+                        const cosA = Math.cos(item.tangentTilt);
+                        const sinA = Math.sin(item.tangentTilt);
+                        const fx = item.foreshortenX * s;
+
+                        ctx.setTransform(
+                            cosA * fx * dpr,
+                            sinA * fx * dpr,
+                            -sinA * s * dpr,
+                            cosA * s * dpr,
+                            item.x * dpr,
+                            item.y * dpr
+                        );
+                        ctx.globalAlpha = alpha;
+                        ctx.drawImage(
+                            atlasImg,
+                            item.col * ATLAS_CELL,
+                            item.row * ATLAS_CELL,
+                            ATLAS_CELL,
+                            ATLAS_CELL,
+                            -halfCell,
+                            -halfCell,
+                            ATLAS_CELL,
+                            ATLAS_CELL
+                        );
+                    } else if (item.type === 3) {
+                        // Icon yêu thương xoay 3D & nhấp nháy nhẹ
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        const pulse = 0.88 + 0.16 * Math.sin(now * 0.005 + item.phase);
+                        const iconSize = baseIconSize * item.scale3d * pulse;
+                        ctx.globalAlpha = item.z < 0 ? (0.35 + clampedDepth * 0.3) : 1;
+                        ctx.drawImage(
+                            loveIconAtlas,
+                            item.iconIdx * ICON_CELL,
+                            0,
+                            ICON_CELL,
+                            ICON_CELL,
+                            item.x - iconSize * 0.5,
+                            item.y - iconSize * 0.5,
+                            iconSize,
+                            iconSize
+                        );
+                    } else if (item.type === 1) {
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        const sp = item.sp;
+                        const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.006 + sp.twinkleOffset));
+                        ctx.globalAlpha = (item.z < 0 ? 0.25 : 0.92) * pulse;
+                        const rad = sp.size * item.scale3d;
+
+                        ctx.fillStyle = sp.isGold ? '#ffdf6b' : '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(item.x, item.y, rad, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        const d = item.d;
+                        const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.005 + d.phase));
+                        ctx.globalAlpha = (item.z < 0 ? 0.22 : 0.75) * pulse * reveal;
+                        const rad = d.size * item.scale3d;
+
+                        ctx.fillStyle = d.isGold ? '#ffdf6b' : '#93c5fd';
+                        ctx.beginPath();
+                        ctx.arc(item.x, item.y, rad, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.globalAlpha = 1;
+
+                if (reveal > 0.85) {
+                    const starProgress = Math.min(1, (reveal - 0.85) / 0.15);
+                    const topY = baseY - treeHeight - (isMobile ? 12 : 18);
+                    this.drawTopStar(centerX, topY, (isMobile ? 11 : 16) * starProgress, currentRot, now);
+                }
+            }
+
+            drawTopStar(cx, cy, outerRadius, rotAngle, now) {
+                const spikes = 5;
+                const innerRadius = outerRadius * 0.45;
+                const pulse = 1 + 0.12 * Math.sin(now * 0.005 + rotAngle);
+                const gentleTilt = Math.sin(rotAngle * 1.2) * 0.21;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(gentleTilt);
+                ctx.scale(pulse, pulse);
+
+                ctx.drawImage(goldGlowSprite, -outerRadius * 2.8, -outerRadius * 2.8, outerRadius * 5.6, outerRadius * 5.6);
+
+                ctx.beginPath();
+                let rot = (Math.PI / 2) * 3;
+                const step = Math.PI / spikes;
+                ctx.moveTo(0, -outerRadius);
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(Math.cos(rot) * outerRadius, Math.sin(rot) * outerRadius);
+                    rot += step;
+                    ctx.lineTo(Math.cos(rot) * innerRadius, Math.sin(rot) * innerRadius);
+                    rot += step;
+                }
+                ctx.closePath();
+                ctx.fillStyle = '#fff5bd';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const leftTree = new SpiralTextTree('Phan Thị Kim Yến', 'left');
+        const rightTree = new SpiralTextTree('Anh Mạnh yêu em nhiều', 'right');
+
+        // --- C. HIỆU ỨNG PHÁO HOA TRÁI TIM & BỤI SAO ---
+        const burstParticles = [];
+
+        function createBurst(x, y, count = 26) {
+            const colors = ['#ffd700', '#ff6b8b', '#6ee7b7', '#ffffff', '#ffdf73', '#93c5fd'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const speed = 1.6 + Math.random() * 4.8;
+                burstParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    alpha: 1,
+                    decay: 0.016 + Math.random() * 0.014,
+                    size: 2.4 + Math.random() * 3.5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    isHeart: Math.random() > 0.48
+                });
+            }
+        }
+
+        function updateAndDrawBursts() {
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+
+                if (p.isHeart) {
+                    const s = p.size * 0.55;
+                    ctx.translate(p.x, p.y);
+                    ctx.beginPath();
+                    ctx.moveTo(0, s);
+                    ctx.bezierCurveTo(-s * 2, -s, -s * 4, s * 1.5, 0, s * 4);
+                    ctx.bezierCurveTo(s * 4, s * 1.5, s * 2, -s, 0, s);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // --- D. VÒNG LẶP ANIMATION CHÍNH (DELTA-TIME 60FPS) ---
+        let lastTime = performance.now();
+
+        function animate(now) {
+            const dt = Math.min(2.5, (now - lastTime) / 16.667);
+            lastTime = now;
+
+            ctx.clearRect(0, 0, width, height);
+            updateCameraParallax(now);
+
+            drawGalaxySky();
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                snowflakes[i].update();
+                if (snowflakes[i].z <= 0.6) snowflakes[i].draw();
+            }
+
+            if (isCardOpened) {
+                if (treeRevealProgress < 1) {
+                    treeRevealProgress = Math.min(1, treeRevealProgress + 0.015 * dt);
+                }
+                rotationAngle += 0.011 * dt;
+
+                leftTree.draw(rotationAngle, treeRevealProgress, now);
+                rightTree.draw(rotationAngle, treeRevealProgress, now);
+            } else {
+                treeRevealProgress = 0;
+            }
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                if (snowflakes[i].z > 0.6) snowflakes[i].draw();
+            }
+
+            updateAndDrawBursts();
+
+            requestAnimationFrame(animate);
+        }
+
+        /**
+         * ============================================================================
+         * 3. ĐIỀU KHIỂN TƯƠNG TÁC NGƯỜI DÙNG
+         * ============================================================================
+         */
+        const envelopeStage = document.getElementById('envelopeStage');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const cardContentStage = document.getElementById('cardContentStage');
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const resetCardBtn = document.getElementById('resetCardBtn');
+
+        function openChristmasCard(e) {
+            if (!isGateUnlocked || isCardOpened) return;
+
+            envelopeWrapper.classList.add('opening');
+
+            const rect = envelopeWrapper.getBoundingClientRect();
+            const burstX = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const burstY = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+            createBurst(burstX, burstY, 40);
+
+            musicBox.start();
+
+            setTimeout(() => {
+                isCardOpened = true;
+                envelopeStage.classList.remove('ready');
+                envelopeStage.classList.add('opened');
+                cardContentStage.classList.add('visible');
+                resetCardBtn.style.display = 'flex';
+            }, 300);
+        }
+
+        function closeChristmasCard() {
+            isCardOpened = false;
+            envelopeWrapper.classList.remove('opening');
+            envelopeStage.classList.remove('opened');
+            envelopeStage.classList.add('ready');
+            cardContentStage.classList.remove('visible');
+            resetCardBtn.style.display = 'none';
+        }
+
+        envelopeWrapper.addEventListener('click', openChristmasCard);
+        envelopeWrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openChristmasCard();
+            }
+        });
+
+        resetCardBtn.addEventListener('click', closeChristmasCard);
+        toggleMusicBtn.addEventListener('click', () => musicBox.toggle());
+
+        window.addEventListener('mousemove', (e) => {
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                pointer.x = e.touches[0].clientX;
+                pointer.y = e.touches[0].clientY;
+                pointer.active = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('click', (e) => {
+            if (isCardOpened && !e.target.closest('button')) {
+                createBurst(e.clientX, e.clientY, 24);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initGalaxyBackground();
+        });
+
+        window.onload = function () {
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    buildGlyphAtlas(['Phan Thị Kim Yến', 'Anh Mạnh yêu em nhiều']);
+                });
+            }
+            lastTime = performance.now();
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
