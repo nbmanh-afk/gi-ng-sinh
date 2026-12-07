@@ -2,12 +2,14 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Giáng Sinh An Lành - Gửi Phan Thị Kim Yến</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Thư viện tạo ma trận mã QR siêu nhẹ -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     
     <style>
         * {
@@ -21,6 +23,7 @@
         body, html {
             width: 100%;
             height: 100%;
+            height: 100dvh;
             overflow: hidden;
             font-family: 'Montserrat', sans-serif;
             background: radial-gradient(ellipse at 50% 100%, #0b112b 0%, #040716 52%, #010206 100%);
@@ -54,8 +57,17 @@
 
         .top-controls {
             position: fixed;
-            top: 18px;
-            right: 18px;
+            top: max(14px, env(safe-area-inset-top));
+            right: 16px;
+            z-index: 50;
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-left-controls {
+            position: fixed;
+            top: max(14px, env(safe-area-inset-top));
+            left: 16px;
             z-index: 50;
             display: flex;
             gap: 10px;
@@ -85,6 +97,149 @@
 
         .control-btn:active {
             transform: scale(0.96);
+        }
+
+        /* ==========================================
+           MODAL TẠO & TẢI MÃ QR
+           ========================================== */
+        .qr-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(2, 5, 16, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .qr-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .qr-modal-card {
+            width: min(94vw, 410px);
+            max-height: 92dvh;
+            overflow-y: auto;
+            background: linear-gradient(145deg, rgba(16, 26, 48, 0.94) 0%, rgba(8, 14, 30, 0.97) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.65);
+            border-radius: 22px;
+            padding: 22px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 36px rgba(255, 215, 0, 0.25);
+        }
+
+        .qr-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffe885;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-close-btn:hover {
+            background: rgba(255, 107, 139, 0.25);
+        }
+
+        .qr-modal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ffe885;
+            margin-bottom: 6px;
+        }
+
+        .qr-modal-desc {
+            font-size: 0.78rem;
+            color: rgba(243, 246, 252, 0.78);
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .qr-url-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            background: rgba(6, 11, 25, 0.85);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            outline: none;
+            user-select: text;
+        }
+
+        .qr-url-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .qr-preview-wrap {
+            margin: 14px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qrCanvas {
+            max-width: 230px;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 215, 0, 0.25);
+        }
+
+        .qr-warning {
+            font-size: 0.74rem;
+            color: #ff9eb5;
+            min-height: 18px;
+            margin-bottom: 10px;
+        }
+
+        .qr-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .qr-action-btn {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #fff3b0;
+            background: linear-gradient(135deg, #b3001b 0%, #800013 100%);
+            color: #ffe885;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .qr-action-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 215, 0, 0.45);
+        }
+
+        .qr-action-btn:hover {
+            transform: translateY(-1px);
         }
 
         /* ==========================================
@@ -419,7 +574,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 16px 16px 26px 16px;
+            padding: 16px 16px calc(24px + env(safe-area-inset-bottom)) 16px;
             opacity: 0;
             visibility: hidden;
             transform: translateY(20px) scale(0.97);
@@ -435,7 +590,7 @@
 
         .merry-header {
             position: fixed;
-            top: 16px;
+            top: max(16px, env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
             text-align: center;
@@ -532,8 +687,13 @@
 
         @media (max-width: 480px) {
             .top-controls {
-                top: 10px;
+                top: max(10px, env(safe-area-inset-top));
                 right: 10px;
+                gap: 6px;
+            }
+            .top-left-controls {
+                top: max(10px, env(safe-area-inset-top));
+                left: 10px;
                 gap: 6px;
             }
             .control-btn {
@@ -541,13 +701,13 @@
                 font-size: 0.75rem;
             }
             .merry-header {
-                top: 44px;
+                top: calc(46px + env(safe-area-inset-top));
             }
             .merry-header h1 {
                 font-size: clamp(1.75rem, 7.2vw, 2.35rem);
             }
             .card-content-stage {
-                padding: 10px 12px 14px 12px;
+                padding: 10px 12px calc(14px + env(safe-area-inset-bottom)) 12px;
             }
             .greeting-card {
                 padding: 14px 16px;
@@ -568,6 +728,15 @@
     <div class="aurora-bg"></div>
     <canvas id="mainCanvas"></canvas>
 
+    <!-- Nút mở trình tạo mã QR ở góc trên bên trái -->
+    <div class="top-left-controls">
+        <button id="openQrModalBtn" class="control-btn" aria-label="Tạo mã QR">
+            <span>📱</span>
+            <span>Mã QR</span>
+        </button>
+    </div>
+
+    <!-- Nút điều khiển âm thanh và đóng/mở lại thiệp -->
     <div class="top-controls">
         <button id="toggleMusicBtn" class="control-btn" aria-label="Bật hoặc tắt nhạc">
             <span id="musicIcon">🔇</span>
@@ -577,6 +746,33 @@
             <span>✉️</span>
             <span>Đóng thiệp</span>
         </button>
+    </div>
+
+    <!-- MODAL TẠO & TẢI MÃ QR -->
+    <div id="qrModalOverlay" class="qr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="qr-modal-card">
+            <button id="closeQrModalBtn" class="qr-close-btn" aria-label="Đóng cửa sổ QR">✕</button>
+            <h3 id="qrModalTitle" class="qr-modal-title">Mã QR Tặng Em</h3>
+            <p class="qr-modal-desc">
+                Link GitHub Pages của trang thiệp (hoặc dán link mới nếu bạn đổi tên miền):
+            </p>
+            <input 
+                type="url" 
+                id="qrUrlInput" 
+                class="qr-url-input" 
+                value="https://nbmanh-afk.github.io/gi-ng-sinh/"
+                placeholder="https://nbmanh-afk.github.io/gi-ng-sinh/"
+                autocomplete="off"
+            />
+            <div class="qr-preview-wrap">
+                <canvas id="qrCanvas" width="320" height="400"></canvas>
+            </div>
+            <div id="qrWarning" class="qr-warning"></div>
+            <div class="qr-actions">
+                <button type="button" id="generateQrBtn" class="qr-action-btn secondary">🔄 Tạo lại QR</button>
+                <button type="button" id="downloadQrBtn" class="qr-action-btn">⬇️ Tải ảnh QR</button>
+            </div>
+        </div>
     </div>
 
     <!-- GIAI ĐOẠN 0: CỔNG MẬT KHẨU CÂU HỎI BÍ MẬT -->
@@ -939,16 +1135,15 @@
         const snowBokehSprite = createGlowSprite('rgba(255, 255, 255, 1)', 'rgba(205, 236, 255, 0.45)', 48);
         const goldGlowSprite = createGlowSprite('rgba(255, 248, 200, 1)', 'rgba(255, 210, 60, 0.36)', 64);
 
-        // --- GLYPH ATLAS PHÁT SÁNG RỰC RỠ (NƯỚNG SẴN QUẦNG SÁNG NEON 1 LẦN DUY NHẤT) ---
         const TREE_PALETTE = [
-            '#ffea85', // Vàng kim rực rỡ
-            '#6ee7b7', // Xanh ngọc lục bảo sáng
-            '#ffffff', // Trắng tuyết tinh khôi
-            '#ff85a8', // Hồng đỏ ấm áp
-            '#7dd3fc'  // Xanh băng phát sáng
+            '#ffea85',
+            '#6ee7b7',
+            '#ffffff',
+            '#ff85a8',
+            '#7dd3fc'
         ];
         const ATLAS_FONT_SIZE = 28;
-        const ATLAS_CELL = 58; // Ô rộng để chứa trọn quầng sáng neon xung quanh chữ
+        const ATLAS_CELL = 58;
         const glyphAtlas = {
             canvas: document.createElement('canvas'),
             map: new Map()
@@ -980,13 +1175,11 @@
                     const cx = col * ATLAS_CELL + ATLAS_CELL * 0.5;
                     const cy = row * ATLAS_CELL + ATLAS_CELL * 0.5;
 
-                    // Lớp 1: Quầng hào quang phát sáng rực rỡ
                     actx.shadowColor = color;
                     actx.shadowBlur = 15;
                     actx.fillStyle = color;
                     actx.fillText(ch, cx, cy);
 
-                    // Lớp 2: Lõi chữ trắng sáng sắc nét giúp nổi bật trên nền tối
                     actx.shadowBlur = 5;
                     actx.fillStyle = 'rgba(255, 255, 255, 0.55)';
                     actx.fillText(ch, cx, cy);
@@ -997,7 +1190,6 @@
         }
         buildGlyphAtlas(['Phan Thị Kim Yến', 'Anh Mạnh yêu em nhiều']);
 
-        // --- LOVE ICON ATLAS: ICON YÊU THƯƠNG PHÁT SÁNG ĐAN XEN TRÊN CÂY THÔNG ---
         const LOVE_ICONS = ['❤️', '💖', '💕', '✨', '🥰'];
         const ICON_CELL = 52;
         const loveIconAtlas = document.createElement('canvas');
@@ -1032,7 +1224,6 @@
             camera.offsetY += (targetY - camera.offsetY) * 0.045;
         }
 
-        // --- A0. LỚP DẢI NGÂN HÀ TĨNH + TRƯỜNG SAO 3D BAY SÂU + SAO BĂNG ---
         const galaxyLayerCanvas = document.createElement('canvas');
         const deepStars3D = [];
         const shootingStars = [];
@@ -1197,7 +1388,6 @@
             }
         }
 
-        // --- A. TUYẾT RƠI 3D NHIỀU TẦNG ---
         class Snowflake3D {
             constructor(initial = false) {
                 this.reset(initial);
@@ -1268,7 +1458,6 @@
         const snowflakes = Array.from({ length: snowCount }, () => new Snowflake3D(true));
         initGalaxyBackground();
 
-        // --- B. CÂY THÔNG CHỮ 3D PHÁT SÁNG + ICON YÊU THƯƠNG ---
         class SpiralTextTree {
             constructor(phrase, side) {
                 this.phrase = phrase;
@@ -1308,7 +1497,7 @@
                         for (let c = 0; c < charCount; c++) {
                             if (chars[c] === ' ') continue;
                             this.renderPool.push({
-                                type: 0, // char
+                                type: 0,
                                 col: glyphAtlas.map.get(chars[c]) || 0,
                                 row: colorIdx,
                                 progress,
@@ -1328,17 +1517,16 @@
                             };
                             this.sparkles.push(sp);
                             this.renderPool.push({
-                                type: 1, // sparkle
+                                type: 1,
                                 sp,
                                 progress,
                                 x: 0, y: 0, z: 0, maxR: 1, scale3d: 1
                             });
                         }
 
-                        // Thêm icon yêu thương đan xen trên vòng xoắn 3D của cây thông
                         if (hasLoveIcon) {
                             this.renderPool.push({
-                                type: 3, // love icon
+                                type: 3,
                                 iconIdx: (t + (this.side === 'left' ? 0 : 2)) % LOVE_ICONS.length,
                                 progress,
                                 radiusRatio: Math.max(0.18, radiusRatio * 1.04),
@@ -1361,7 +1549,7 @@
                     };
                     this.baseOrbitDust.push(d);
                     this.renderPool.push({
-                        type: 2, // dust
+                        type: 2,
                         d,
                         progress: 0,
                         x: 0, y: 0, z: 0, maxR: 1, scale3d: 1
@@ -1380,8 +1568,8 @@
                 if (isMobile) {
                     const isShortScreen = height < 700;
                     centerX = this.side === 'left' ? width * 0.27 : width * 0.73;
-                    baseY = height * (isShortScreen ? 0.51 : 0.54);
-                    const maxAvailableHeight = Math.max(140, baseY - (isShortScreen ? 92 : 104));
+                    baseY = height * (isShortScreen ? 0.50 : 0.54);
+                    const maxAvailableHeight = Math.max(140, baseY - (isShortScreen ? 94 : 106));
                     treeHeight = Math.min(height * 0.34, maxAvailableHeight, 270);
                     maxRadius = Math.min(width * 0.21, 90);
                 } else {
@@ -1530,7 +1718,6 @@
                     const clampedDepth = depthFactor < 0 ? 0 : (depthFactor > 1 ? 1 : depthFactor);
 
                     if (item.type === 0) {
-                        // Chữ phát sáng rực rỡ
                         const alpha = item.z < 0 
                             ? (0.18 + clampedDepth * 0.36) 
                             : (0.62 + clampedDepth * 0.38);
@@ -1561,7 +1748,6 @@
                             ATLAS_CELL
                         );
                     } else if (item.type === 3) {
-                        // Icon yêu thương xoay 3D & nhấp nháy nhẹ
                         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                         const pulse = 0.88 + 0.16 * Math.sin(now * 0.005 + item.phase);
                         const iconSize = baseIconSize * item.scale3d * pulse;
@@ -1645,7 +1831,6 @@
         const leftTree = new SpiralTextTree('Phan Thị Kim Yến', 'left');
         const rightTree = new SpiralTextTree('Anh Mạnh yêu em nhiều', 'right');
 
-        // --- C. HIỆU ỨNG PHÁO HOA TRÁI TIM & BỤI SAO ---
         const burstParticles = [];
 
         function createBurst(x, y, count = 26) {
@@ -1701,7 +1886,6 @@
             }
         }
 
-        // --- D. VÒNG LẶP ANIMATION CHÍNH (DELTA-TIME 60FPS) ---
         let lastTime = performance.now();
 
         function animate(now) {
@@ -1741,7 +1925,140 @@
 
         /**
          * ============================================================================
-         * 3. ĐIỀU KHIỂN TƯƠNG TÁC NGƯỜI DÙNG
+         * 3. TRÌNH TẠO & TẢI ẢNH MÃ QR GIÁNG SINH
+         * ============================================================================
+         */
+        const qrModalOverlay = document.getElementById('qrModalOverlay');
+        const openQrModalBtn = document.getElementById('openQrModalBtn');
+        const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+        const qrUrlInput = document.getElementById('qrUrlInput');
+        const qrCanvas = document.getElementById('qrCanvas');
+        const qrWarning = document.getElementById('qrWarning');
+        const generateQrBtn = document.getElementById('generateQrBtn');
+        const downloadQrBtn = document.getElementById('downloadQrBtn');
+
+        function drawChristmasQrCard() {
+            const qctx = qrCanvas.getContext('2d');
+            const w = qrCanvas.width;
+            const h = qrCanvas.height;
+            const rawUrl = (qrUrlInput.value || '').trim();
+
+            const bgGrad = qctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#0f172a');
+            bgGrad.addColorStop(1, '#040714');
+            qctx.fillStyle = bgGrad;
+            qctx.fillRect(0, 0, w, h);
+
+            qctx.strokeStyle = '#ffd700';
+            qctx.lineWidth = 3;
+            qctx.strokeRect(10, 10, w - 20, h - 20);
+
+            qctx.fillStyle = '#ffe885';
+            qctx.font = 'bold 20px "Dancing Script", cursive';
+            qctx.textAlign = 'center';
+            qctx.fillText('Merry Christmas 🎄', w / 2, 42);
+
+            qctx.fillStyle = '#ff9eb5';
+            qctx.font = '600 13px "Montserrat", sans-serif';
+            qctx.fillText('Gửi Phan Thị Kim Yến', w / 2, 66);
+
+            const boxSize = 220;
+            const boxX = (w - boxSize) / 2;
+            const boxY = 84;
+            qctx.fillStyle = '#ffffff';
+            qctx.beginPath();
+            if (typeof qctx.roundRect === 'function') {
+                qctx.roundRect(boxX, boxY, boxSize, boxSize, 14);
+            } else {
+                qctx.rect(boxX, boxY, boxSize, boxSize);
+            }
+            qctx.fill();
+
+            if (!rawUrl) {
+                qrWarning.textContent = 'Hãy dán đường link web (https://...) để tạo mã QR.';
+                qctx.fillStyle = '#64748b';
+                qctx.font = '13px "Montserrat", sans-serif';
+                qctx.fillText('Chưa có đường dẫn web', w / 2, boxY + boxSize / 2);
+                return;
+            }
+
+            if (rawUrl.startsWith('file://')) {
+                qrWarning.textContent = '⚠️ Link file:// chỉ mở được trên máy này. Hãy dùng link https://.';
+            } else {
+                qrWarning.textContent = '';
+            }
+
+            if (typeof qrcode === 'undefined') {
+                qrWarning.textContent = 'Không tải được thư viện tạo QR (cần kết nối mạng).';
+                return;
+            }
+
+            try {
+                const qr = qrcode(0, 'M');
+                qr.addData(rawUrl);
+                qr.make();
+
+                const count = qr.getModuleCount();
+                const padding = 14;
+                const cellSize = (boxSize - padding * 2) / count;
+
+                qctx.fillStyle = '#090d24';
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (qr.isDark(r, c)) {
+                            qctx.fillRect(
+                                boxX + padding + c * cellSize,
+                                boxY + padding + r * cellSize,
+                                Math.ceil(cellSize),
+                                Math.ceil(cellSize)
+                            );
+                        }
+                    }
+                }
+            } catch (err) {
+                qrWarning.textContent = 'Đường dẫn quá dài hoặc không hợp lệ.';
+            }
+
+            qctx.fillStyle = '#f3f6fc';
+            qctx.font = '600 12px "Montserrat", sans-serif';
+            qctx.fillText('Quét mã để mở món quà Giáng sinh ❤️', w / 2, 338);
+            qctx.fillStyle = '#ffe885';
+            qctx.font = 'italic 11px "Montserrat", sans-serif';
+            qctx.fillText('— Từ Anh Mạnh —', w / 2, 362);
+        }
+
+        openQrModalBtn.addEventListener('click', () => {
+            if (window.location.protocol.startsWith('http')) {
+                qrUrlInput.value = window.location.href;
+            }
+            qrModalOverlay.classList.add('open');
+            drawChristmasQrCard();
+        });
+
+        closeQrModalBtn.addEventListener('click', () => {
+            qrModalOverlay.classList.remove('open');
+        });
+
+        qrModalOverlay.addEventListener('click', (e) => {
+            if (e.target === qrModalOverlay) {
+                qrModalOverlay.classList.remove('open');
+            }
+        });
+
+        qrUrlInput.addEventListener('input', drawChristmasQrCard);
+        generateQrBtn.addEventListener('click', drawChristmasQrCard);
+
+        downloadQrBtn.addEventListener('click', () => {
+            drawChristmasQrCard();
+            const link = document.createElement('a');
+            link.download = 'QR-Giang-Sinh-Kim-Yen.png';
+            link.href = qrCanvas.toDataURL('image/png');
+            link.click();
+        });
+
+        /**
+         * ============================================================================
+         * 4. ĐIỀU KHIỂN TƯƠNG TÁC NGƯỜI DÙNG
          * ============================================================================
          */
         const envelopeStage = document.getElementById('envelopeStage');
@@ -1806,7 +2123,7 @@
         }, { passive: true });
 
         window.addEventListener('click', (e) => {
-            if (isCardOpened && !e.target.closest('button')) {
+            if (isCardOpened && !e.target.closest('button') && !e.target.closest('.qr-modal-card')) {
                 createBurst(e.clientX, e.clientY, 24);
             }
         });
